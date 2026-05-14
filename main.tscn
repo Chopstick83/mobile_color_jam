@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b56m2xps12es0"]
+
+[ext_resource type="Script" uid="uid://cfknofeq18cig" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://xh203wsrxmrh" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bcnyei4u7jxra" path="res://camera_2d.gd" id="3_1bvp3"]
+
+[node name="Main" type="Node2D" unique_id=942414655]
+script = ExtResource("1_h2yge")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2097505947]
+position = Vector2(180, 321)
+script = ExtResource("3_1bvp3")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=52291961]
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 8
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=127417518]
+position = Vector2(179, 122)
+texture = ExtResource("1_ig7tw")
+
+[node name="Icon2" type="Sprite2D" parent="." unique_id=1400482936]
+position = Vector2(179, 534)
+texture = ExtResource("1_ig7tw")
