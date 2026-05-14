@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c4i73d7racek6"]
+
+[ext_resource type="Texture2D" uid="uid://dtywwc41br726" path="res://Gem_E_White.png" id="1_sk825"]
+[ext_resource type="Script" uid="uid://i8jaa2ewmp2s" path="res://piece.gd" id="2_y1xrd"]
+[ext_resource type="Texture2D" uid="uid://cak7th4qhv0yf" path="res://Gem_E_Green.png" id="3_g8yu5"]
+
+[node name="Piece" type="TextureButton" unique_id=521909083]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+texture_normal = ExtResource("1_sk825")
+script = ExtResource("2_y1xrd")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=2087600854]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CurrentPuzzlePiece" type="TextureRect" parent="." unique_id=232995535]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_g8yu5")

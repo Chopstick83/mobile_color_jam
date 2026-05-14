@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cpkby50l01y6c"]
+
+[ext_resource type="Script" uid="uid://cl7dxh5m7njpo" path="res://storage_slot.gd" id="1_wl56q"]
+[ext_resource type="Texture2D" uid="uid://dtywwc41br726" path="res://Gem_E_White.png" id="2_1x07g"]
+
+[node name="StorageSlot" type="Button" unique_id=1883692277]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wl56q")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1715246322]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StoredItemTexture" type="TextureRect" parent="." unique_id=116426716]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_1x07g")
