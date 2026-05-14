@@ -2,10 +2,8 @@
 class_name StorageSlot 
 extends Button
 
-# ... (기존 변수 및 @onready 선언) ...
 @onready var background_color_rect: ColorRect = $BackgroundColor
-@onready var stored_item_texture: TextureRect = $StoredItemTexture
-@onready var highlight_rect: ColorRect = $Highlight 
+@onready var stored_item_texture: TextureRect = $StoredItemTexture # <-- 이 노드를 움직일 것
 
 @export var slot_index: int = -1
 
@@ -19,17 +17,25 @@ signal slot_clicked(index: int, color: Color)
 const HIGHLIGHT_OFFSET: Vector2 = Vector2(5, -5)
 
 var _is_highlighted: bool = false 
-var _original_position: Vector2   
-var _highlight_tween: Tween = null # <-- Tween 인스턴스를 저장할 변수 추가
+var _original_texture_position: Vector2   # <-- TextureRect의 원래 위치를 저장할 변수
+var _highlight_tween: Tween = null
 
 func _ready():
 	pressed.connect(_on_StorageSlot_pressed)
 	_update_visuals()
 	
-	call_deferred("initialize_original_position")
+	# ----------------------------------------------------
+	# 변경: _original_texture_position을 초기화하는 함수를 지연 호출
+	call_deferred("initialize_original_texture_position")
+	# ----------------------------------------------------
 
-func initialize_original_position():
-	_original_position = position
+# ----------------------------------------------------
+# 추가: _original_texture_position을 초기화하는 함수
+func initialize_original_texture_position():
+	# TextureRect의 초기 position을 저장합니다.
+	_original_texture_position = stored_item_texture.position
+	print("StorageSlot ", slot_index, " - Original Texture Position Initialized: ", _original_texture_position) # 디버깅용
+# ----------------------------------------------------
 
 func _update_visuals():
 	if current_stored_color != Color.TRANSPARENT:
@@ -40,29 +46,32 @@ func _update_visuals():
 		stored_item_texture.visible = false
 		background_color_rect.color = Color.LIGHT_GRAY
 
-# set_highlight 함수 재구현 (상태 및 원래 위치 기반)
+
 func set_highlight(enable: bool):
 	if _is_highlighted == enable:
 		return
 
 	_is_highlighted = enable
 
-	# 기존 Tween이 있다면 중지
-	if _highlight_tween != null and _highlight_tween.is_running(): # <-- _highlight_tween 변수 사용
+	if _highlight_tween != null and _highlight_tween.is_running():
 		_highlight_tween.kill()
-		_highlight_tween = null # <-- Tween이 끝나면 변수 초기화
+		_highlight_tween = null
 		
-	# 새로운 Tween 생성
-	_highlight_tween = create_tween() # <-- Tween 인스턴스 저장
+	_highlight_tween = create_tween()
 	_highlight_tween.set_trans(Tween.TRANS_QUAD)
 	_highlight_tween.set_ease(Tween.EASE_OUT)
 
 	if enable:
-		_highlight_tween.tween_property(self, "position", _original_position + HIGHLIGHT_OFFSET, 0.15)
+		# ----------------------------------------------------
+		# 변경: stored_item_texture의 position을 애니메이션
+		_highlight_tween.tween_property(stored_item_texture, "position", _original_texture_position + HIGHLIGHT_OFFSET, 0.15)
+		# ----------------------------------------------------
 	else:
-		_highlight_tween.tween_property(self, "position", _original_position, 0.15)
+		# ----------------------------------------------------
+		# 변경: stored_item_texture의 position을 원래 위치로 복구
+		_highlight_tween.tween_property(stored_item_texture, "position", _original_texture_position, 0.15)
+		# ----------------------------------------------------
 		
-	# Tween이 완료될 때 _highlight_tween 변수를 다시 null로 설정 (선택 사항, 깔끔한 관리를 위함)
 	_highlight_tween.tween_callback(func(): _highlight_tween = null)
 
 

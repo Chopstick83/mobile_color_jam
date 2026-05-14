@@ -7,6 +7,8 @@
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -320.0
+offset_bottom = -600.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wl56q")
@@ -15,6 +17,7 @@ script = ExtResource("1_wl56q")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+color = Color(1, 0.42352942, 1, 1)
 
 [node name="StoredItemTexture" type="TextureRect" parent="." unique_id=116426716]
 layout_mode = 0

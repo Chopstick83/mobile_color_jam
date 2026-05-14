@@ -1,11 +1,8 @@
-# res://piece.gd
 class_name GamePiece 
 extends TextureButton
 
-# ... (기존 변수 및 @onready 선언) ...
 @onready var background_color_rect: ColorRect = $BackgroundColor
 @onready var current_puzzle_piece_texture: TextureRect = $CurrentPuzzlePiece
-@onready var highlight_rect: ColorRect = $Highlight 
 
 @export var cell_coords: Vector2i = Vector2i.ZERO
 @export var var_key_color: Color = Color.WHITE
@@ -21,7 +18,7 @@ var is_correct: bool = false:
 		if is_correct:
 			disabled = true
 			current_puzzle_piece_texture.visible = false
-			set_highlight(false) # <- 정답 처리 시 강조 해제 (위치 복구)
+			set_highlight(false) 
 		else:
 			disabled = false
 			current_puzzle_piece_texture.visible = true
@@ -32,8 +29,8 @@ signal cell_selected(cell_node: GamePiece)
 const HIGHLIGHT_OFFSET: Vector2 = Vector2(5, -5)
 
 var _is_highlighted: bool = false 
-var _original_position: Vector2   
-var _highlight_tween: Tween = null # <-- Tween 인스턴스를 저장할 변수 추가
+var _original_texture_position: Vector2
+var _highlight_tween: Tween = null
 
 
 func _ready():
@@ -45,10 +42,13 @@ func _ready():
 	
 	background_color_rect.color = var_key_color
 	
-	call_deferred("initialize_original_position")
-	
-func initialize_original_position():
-	_original_position = position
+	# 변경: _original_texture_position을 초기화하는 함수를 지연 호출
+	call_deferred("initialize_original_texture_position")
+
+# 추가: _original_texture_position을 초기화하는 함수
+func initialize_original_texture_position():
+	# TextureRect의 초기 position을 저장합니다.
+	_original_texture_position = current_puzzle_piece_texture.position
 
 func _update_visuals():
 	if current_piece_color != Color.TRANSPARENT:
@@ -57,31 +57,32 @@ func _update_visuals():
 	else:
 		current_puzzle_piece_texture.visible = false
 
-# set_highlight 함수 재구현 (상태 및 원래 위치 기반)
 func set_highlight(enable: bool):
 	if _is_highlighted == enable:
 		return
 
 	_is_highlighted = enable
 	
-	# 기존 Tween이 있다면 중지
-	if _highlight_tween != null and _highlight_tween.is_running(): # <-- _highlight_tween 변수 사용
+	if _highlight_tween != null and _highlight_tween.is_running():
 		_highlight_tween.kill()
-		_highlight_tween = null # <-- Tween이 끝나면 변수 초기화
+		_highlight_tween = null
 
-	# 새로운 Tween 생성
-	_highlight_tween = create_tween() # <-- Tween 인스턴스 저장
+	_highlight_tween = create_tween()
 	_highlight_tween.set_trans(Tween.TRANS_QUAD)
 	_highlight_tween.set_ease(Tween.EASE_OUT)
 
 	if enable:
-		_highlight_tween.tween_property(self, "position", _original_position + HIGHLIGHT_OFFSET, 0.15)
+		# ----------------------------------------------------
+		# 변경: current_puzzle_piece_texture의 position을 애니메이션
+		_highlight_tween.tween_property(current_puzzle_piece_texture, "position", _original_texture_position + HIGHLIGHT_OFFSET, 0.15)
+		# ----------------------------------------------------
 	else:
-		_highlight_tween.tween_property(self, "position", _original_position, 0.15)
+		# ----------------------------------------------------
+		# 변경: current_puzzle_piece_texture의 position을 원래 위치로 복구
+		_highlight_tween.tween_property(current_puzzle_piece_texture, "position", _original_texture_position, 0.15)
+		# ----------------------------------------------------
 	
-	# Tween이 완료될 때 _highlight_tween 변수를 다시 null로 설정 (선택 사항, 깔끔한 관리를 위함)
 	_highlight_tween.tween_callback(func(): _highlight_tween = null)
-
 
 func _on_GamePiece_pressed():
 	if not is_correct:
