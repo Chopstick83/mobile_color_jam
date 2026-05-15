@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ho2x63k3ipxk"]
+
+[ext_resource type="Script" uid="uid://l2eecxqgbquc" path="res://board_cell.gd" id="1_svd1o"]
+
+[node name="BoardCell" type="Button" unique_id=1427219861]
+custom_minimum_size = Vector2(40, 40)
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_svd1o")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=264627087]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="CurrentPuzzlePiece" type="TextureRect" parent="." unique_id=664655717]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
